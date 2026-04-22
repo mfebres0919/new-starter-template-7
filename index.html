@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" as="image" href="images/images-raw/img1.jpeg" type="image/jpeg" media="(max-width: 600px)">
+  <link rel="preload" as="image" href="images/images-raw/img1.jpeg" type="image/jpeg" media="(min-width: 601px)">
+  <link rel="preload" as="image" href="images/images-raw/img3.jpeg" type="image/jpeg" media="(max-width: 600px)">
+  <link rel="preload" as="image" href="images/images-raw/img3.jpeg" type="image/jpeg" media="(min-width: 601px)">
+  <link rel="preload" as="image" href="images/images-raw/img5.jpeg" type="image/jpeg" media="(max-width: 600px)">
+  <link rel="preload" as="image" href="images/images-raw/img5.jpeg" type="image/jpeg" media="(min-width: 601px)">
+  <title>Studio Name | Braid Studio</title>
+  <!-- PERFORMANCE TIP: For maximum page speed, host fonts locally.
+       1. Download from https://gwfh.mranftl.com/fonts (select Latin subset only)
+       2. Place .woff2 files in a /fonts folder next to index.html
+       3. Replace the Google Fonts <link> below with @font-face blocks:
+          @font-face { font-family: "..."; font-display: swap;
+            src: url("fonts/filename.woff2") format("woff2"); }
+       4. Add: <link rel="preload" href="fonts/filename.woff2"
+                    as="font" type="font/woff2" crossorigin>
+       Fonts are currently loaded from Google CDN which works fine but
+       adds a third-party request. Local hosting removes that entirely. -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; }
+
+    :root {
+      --burg:   #6B1E2E;
+      --burg-d: #4A1220;
+      --nude:   #D4A88A;
+      --mauve:  #8B4A5E;
+      --cream:  #F5EDE8;
+      --dark:   #0D0D0D;
+      --mid:    #5A3A48;
+      --line:   rgba(107,30,46,.15);
+      --pad:    clamp(20px, 6vw, 88px);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      line-height: 1.65;
+    }
+
+    /* NAV */
+    .nav {
+      position: sticky;
+      top: 0; z-index: 200;
+      background: var(--dark);
+      padding: 0 var(--pad);
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 1.15rem;
+      color: var(--cream);
+      letter-spacing: .08em;
+      font-weight: 400;
+    }
+
+    .nav-brand em { font-style: italic; color: var(--nude); }
+
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+
+    .nav-links a {
+      font-size: .66rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(245,237,232,.45);
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--nude); }
+
+    .nav-cta {
+      border: 1px solid var(--nude) !important;
+      color: var(--nude) !important;
+      padding: 8px 20px;
+      font-size: .64rem !important;
+      transition: background .2s, color .2s !important;
+    }
+
+    .nav-cta:hover { background: var(--nude) !important; color: var(--dark) !important; }
+
+    .nav-toggle {
+      display: none; background: none; border: none;
+      cursor: pointer; padding: 6px; flex-direction: column; gap: 5px;
+    }
+
+    .nav-toggle span { display: block; width: 22px; height: 1px; background: var(--cream); }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column; align-items: flex-start;
+        position: fixed; top: 62px; left: 0; right: 0;
+        background: var(--dark); padding: 28px var(--pad) 36px;
+        gap: 20px; z-index: 199;
+      }
+    }
+
+    /* HERO — 2-col with collage */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: 88vh;
+    }
+
+    @media (min-width: 720px) { .hero { grid-template-columns: 1fr 1fr; } }
+
+    .hero-text {
+      background: var(--dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(52px, 9vw, 110px) var(--pad);
+      order: 2;
+    }
+
+    @media (min-width: 720px) { .hero-text { order: 1; } }
+
+    .hero-eyebrow {
+      font-size: .58rem;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      color: var(--nude);
+      font-weight: 500;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-eyebrow::before { content: ''; width: 22px; height: 1px; background: var(--nude); }
+
+    .hero-h1 {
+      font-family: 'Bodoni Moda', serif;
+      font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 22px;
+    }
+
+    .hero-h1 em { font-style: italic; color: var(--nude); }
+
+    .hero-sub {
+      font-size: .86rem;
+      color: rgba(245,237,232,.5);
+      line-height: 1.9;
+      max-width: 360px;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .btn-nude {
+      display: inline-block;
+      background: var(--nude);
+      color: var(--dark);
+      padding: 14px 34px;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: background .2s, transform .15s;
+      align-self: flex-start;
+    }
+
+    .btn-nude:hover { background: var(--cream); transform: translateY(-2px); }
+
+    /* COLLAGE */
+    .hero-collage {
+      position: relative;
+      overflow: hidden;
+      background: var(--burg-d);
+      min-height: 420px;
+      order: 1;
+    }
+
+    @media (min-width: 720px) { .hero-collage { order: 2; min-height: unset; } }
+
+    .collage-grid {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      grid-template-rows: 1.3fr 1fr;
+      gap: 6px;
+      padding: 6px;
+    }
+
+    .collage-img {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .collage-img:first-child { grid-row: span 2; }
+
+    .collage-img img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top;
+      filter: brightness(.72) saturate(.8);
+      transition: transform .6s ease;
+    }
+
+    .collage-img:hover img { transform: scale(1.04); }
+
+    .collage-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(107,30,46,.25), transparent);
+    }
+
+    /* SECTION SHARED */
+    .section-tag {
+      font-size: .56rem; letter-spacing: .3em;
+      text-transform: uppercase; font-weight: 600;
+      color: var(--burg); margin-bottom: 10px;
+    }
+
+    .section-h2 {
+      font-family: 'Bodoni Moda', serif;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 400; color: var(--dark); line-height: 1.1;
+    }
+
+    .section-h2 em { font-style: italic; color: var(--burg); }
+
+    /* SERVICES — tabbed */
+    .services {
+      background: #fff;
+      padding: clamp(64px, 10vw, 120px) var(--pad);
+    }
+
+    .svc-head { margin-bottom: clamp(36px, 6vw, 52px); }
+
+    .svc-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 40px;
+      overflow-x: auto;
+    }
+
+    .svc-tab {
+      padding: 12px 28px;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(90,58,72,.45);
+      cursor: pointer;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      transition: color .2s, border-color .2s;
+      white-space: nowrap;
+      margin-bottom: -1px;
+    }
+
+    .svc-tab.active {
+      color: var(--burg);
+      border-bottom-color: var(--burg);
+    }
+
+    .svc-tab-panel { display: none; }
+    .svc-tab-panel.active { display: grid; }
+
+    .svc-tab-panel {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 560px) { .svc-tab-panel { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 900px) { .svc-tab-panel { grid-template-columns: repeat(3, 1fr); } }
+
+    .svc-card {
+      border: 1px solid var(--line);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color .25s, box-shadow .25s;
+      background: var(--cream);
+    }
+
+    .svc-card:hover {
+      border-color: var(--nude);
+      box-shadow: 0 6px 24px rgba(107,30,46,.08);
+    }
+
+    .svc-name {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 1.1rem; font-weight: 400; color: var(--dark);
+    }
+
+    .svc-desc { font-size: .77rem; color: var(--mid); line-height: 1.8; font-weight: 300; flex: 1; }
+
+    .svc-price { font-size: .8rem; font-weight: 600; color: var(--burg); }
+
+    .svc-btn {
+      align-self: flex-start;
+      background: var(--burg);
+      color: var(--cream);
+      border: none;
+      padding: 9px 20px;
+      font-size: .66rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s;
+      margin-top: 4px;
+    }
+
+    .svc-btn:hover { background: var(--burg-d); }
+
+    /* GALLERY — polaroid */
+    .gallery {
+      background: var(--cream);
+      padding: clamp(64px, 10vw, 120px) var(--pad);
+    }
+
+    .gal-head { margin-bottom: clamp(36px, 6vw, 52px); }
+
+    .gal-polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (min-width: 700px) { .gal-polaroid-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .polaroid {
+      background: #fff;
+      padding: 10px 10px 32px;
+      box-shadow: 0 4px 20px rgba(13,13,13,.12), 0 1px 3px rgba(13,13,13,.08);
+      cursor: pointer;
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .polaroid:nth-child(1) { transform: rotate(-1.8deg); }
+    .polaroid:nth-child(2) { transform: rotate(1.2deg); }
+    .polaroid:nth-child(3) { transform: rotate(-0.8deg); }
+    .polaroid:nth-child(4) { transform: rotate(2deg); }
+    .polaroid:nth-child(5) { transform: rotate(-1.5deg); }
+    .polaroid:nth-child(6) { transform: rotate(0.9deg); }
+
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.03);
+      box-shadow: 0 12px 40px rgba(13,13,13,.18);
+      z-index: 2;
+      position: relative;
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .polaroid-caption {
+      text-align: center;
+      font-family: 'Bodoni Moda', serif;
+      font-size: .72rem;
+      font-style: italic;
+      color: var(--mid);
+      margin-top: 10px;
+      letter-spacing: .04em;
+    }
+
+    /* POLICIES — FAQ dropdowns */
+    .policies {
+      background: var(--dark);
+      padding: clamp(64px, 10vw, 120px) var(--pad);
+    }
+
+    .policies .section-tag { color: var(--nude); }
+    .policies .section-h2 { color: var(--cream); }
+    .policies .section-h2 em { color: var(--nude); }
+
+    .pol-head { margin-bottom: clamp(36px, 6vw, 52px); }
+
+    .pol-faq { max-width: 680px;   margin: 0 auto;
+}
+
+    .pol-faq-item { border-bottom: 1px solid rgba(245,237,232,.08); }
+
+    .pol-faq-q {
+      width: 100%; background: none; border: none;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 0; gap: 20px; cursor: pointer; text-align: left;
+    }
+
+    .pol-q-text {
+      font-family: 'Bodoni Moda', serif;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      font-weight: 400; color: var(--cream);
+      transition: color .2s;
+    }
+
+    .pol-faq-item.open .pol-q-text { color: var(--nude); }
+
+    .pol-q-icon {
+      font-size: 1.2rem; color: var(--nude);
+      transition: transform .3s; flex-shrink: 0;
+    }
+
+    .pol-faq-item.open .pol-q-icon { transform: rotate(45deg); }
+
+    .pol-faq-a {
+      display: grid; grid-template-rows: 0fr;
+      transition: grid-template-rows .3s ease;
+    }
+
+    .pol-faq-item.open .pol-faq-a { grid-template-rows: 1fr; }
+
+    .pol-faq-a-inner { overflow: hidden; }
+
+    .pol-faq-a-text {
+      font-size: .8rem; color: rgba(245,237,232,.48);
+      line-height: 1.9; font-weight: 300;
+      padding-bottom: 22px; max-width: 560px;
+    }
+
+    .pol-faq-a-text strong { color: var(--nude); font-weight: 500; }
+
+    /* CONTACT — split: info left, form right */
+    .contact {
+      background: var(--cream);
+      padding: clamp(64px, 10vw, 120px) var(--pad);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 52px;
+      max-width: 960px;
+      margin: 0 auto;
+}
+
+    @media (min-width: 720px) { .contact-grid { grid-template-columns: 1fr 1.2fr; } }
+
+    .contact-info { display: flex; flex-direction: column; gap: 28px; }
+
+    .contact-info-h {
+      font-family: 'Bodoni Moda', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 400; color: var(--dark); line-height: 1.15;
+    }
+
+    .contact-info-h em { font-style: italic; color: var(--burg); }
+
+    .contact-info-sub {
+      font-size: .8rem; color: var(--mid); line-height: 1.9;
+      font-weight: 300; margin-top: -12px;
+    }
+
+    .contact-location-card {
+      background: var(--dark);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .clc-title {
+      font-family: 'Bodoni Moda', serif;
+      font-size: .9rem; color: var(--nude);
+      letter-spacing: .06em; text-transform: uppercase;
+    }
+
+    .clc-links { display: flex; flex-direction: column; gap: 12px; }
+
+    .clc-link {
+      display: flex; align-items: center; gap: 12px;
+      font-size: .8rem; color: rgba(245,237,232,.65);
+      transition: color .2s;
+    }
+
+    .clc-link:hover { color: var(--nude); }
+
+    .clc-icon {
+      width: 34px; height: 34px;
+      border: 1px solid rgba(212,168,138,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem; flex-shrink: 0;
+    }
+
+    .contact-form { display: flex; flex-direction: column; gap: 0; }
+
+    .form-title {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 1.3rem; font-weight: 400; color: var(--dark);
+      margin-bottom: 24px;
+    }
+
+    .form-title em { font-style: italic; color: var(--burg); }
+
+    .form-fields { display: flex; flex-direction: column; gap: 16px; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+
+    .field label {
+      font-size: .6rem; letter-spacing: .16em;
+      text-transform: uppercase; font-weight: 600; color: var(--mid);
+    }
+
+    .field input, .field textarea {
+      background: #fff; border: 1px solid rgba(107,30,46,.2);
+      padding: 13px 16px;
+      font-family: 'Inter', sans-serif; font-size: .82rem;
+      color: var(--dark); outline: none; transition: border-color .2s;
+    }
+
+    .field input:focus, .field textarea:focus { border-color: var(--burg); }
+    .field textarea { resize: vertical; min-height: 110px; }
+
+    .form-submit {
+      margin-top: 8px; background: var(--burg); color: var(--cream);
+      border: none; padding: 14px 32px;
+      font-size: .72rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; cursor: pointer;
+      transition: background .2s; align-self: flex-start;
+    }
+
+    .form-submit:hover { background: var(--burg-d); }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark); padding: 40px var(--pad);
+      display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;
+    }
+
+    .foot-brand { font-family: 'Bodoni Moda', serif; font-size: 1.2rem; font-weight: 400; color: var(--cream); }
+    .foot-brand em { font-style: italic; color: var(--nude); }
+
+    .foot-links { display: flex; gap: 22px; list-style: none; flex-wrap: wrap; justify-content: center; }
+
+    .foot-links a {
+      font-size: .64rem; letter-spacing: .1em; text-transform: uppercase;
+      font-weight: 500; color: rgba(245, 237, 232, 0.817); transition: color .2s;
+    }
+
+    .foot-links a:hover { color: var(--nude); }
+
+    .foot-copy { font-size: .62rem; color: rgba(245, 237, 232, 0.826); }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.7); z-index: 1000;
+      align-items: center; justify-content: center; padding: 20px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: var(--cream); width: 100%; max-width: 540px;
+      overflow: hidden; box-shadow: 0 24px 80px rgba(0,0,0,.4);
+      animation: modalIn .3s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 28px; border-bottom: 1px solid var(--line); background: var(--dark);
+    }
+
+    .modal-title { font-family: 'Bodoni Moda', serif; font-size: 1.1rem; color: var(--cream); font-weight: 400; }
+
+    .modal-close {
+      background: none; border: none; font-size: 1.4rem;
+      color: rgba(245,237,232,.4); cursor: pointer; transition: color .2s;
+    }
+
+    .modal-close:hover { color: var(--nude); }
+
+    .modal-body {
+      padding: 40px 28px; min-height: 260px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .acuity-placeholder {
+      width: 100%; text-align: center;
+      border: 1px dashed rgba(107,30,46,.3); padding: 52px 28px;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+
+    .ph-icon { font-size: 2rem; }
+    .ph-title { font-family: 'Bodoni Moda', serif; font-size: 1rem; color: var(--dark); }
+    .ph-sub { font-size: .73rem; color: var(--mid); max-width: 300px; }
+
+    /* SCROLL TO TOP */
+    #scrollTop {
+      position: fixed; bottom: 26px; right: 26px; z-index: 400;
+      width: 46px; height: 46px; background: var(--burg); color: var(--cream);
+      border: none; cursor: pointer; font-size: 1rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(107,30,46,.4); transition: background .2s, transform .2s;
+    }
+
+    #scrollTop:hover { background: var(--burg-d); transform: translateY(-3px); }
+  
+/* ════════════════════════════════
+   LIGHTBOX
+════════════════════════════════ */
+[data-lb] { cursor: pointer; }
+
+#lb {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: rgba(0,0,0,.93);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+#lb.open { display: flex; }
+
+#lb-img {
+  max-width: min(90vw, 1000px);
+  max-height: 88vh;
+  object-fit: contain;
+  display: block;
+}
+
+#lb-close {
+  position: absolute;
+  top: 16px; right: 22px;
+  background: none; border: none;
+  color: #fff; font-size: 2.2rem;
+  cursor: pointer; line-height: 1;
+  opacity: .6; transition: opacity .2s;
+  z-index: 1; padding: 4px 8px;
+  font-family: inherit;
+}
+
+#lb-close:hover { opacity: 1; }
+
+#lb-prev, #lb-next {
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.15);
+  color: #fff; font-size: 1.1rem;
+  cursor: pointer; padding: 16px 20px;
+  transition: background .2s;
+  z-index: 1; font-family: inherit;
+}
+
+#lb-prev { left: 14px; }
+#lb-next { right: 14px; }
+#lb-prev:hover, #lb-next:hover { background: rgba(255,255,255,.2); }
+
+#lb-counter {
+  position: absolute;
+  bottom: 18px; left: 50%;
+  transform: translateX(-50%);
+  font-size: .66rem;
+  letter-spacing: .2em;
+  color: rgba(255,255,255,.45);
+  text-transform: uppercase;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  #lb-prev { left: 4px; padding: 12px 14px; }
+  #lb-next { right: 4px; padding: 12px 14px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">Studio <em>Name</em></div>
+  <button class="nav-toggle" onclick="toggleNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#policies">Policies</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#services" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Braiding Studio</div>
+    <h1 class="hero-h1">Where Braids<br>Become <em>Art.</em></h1>
+    <p class="hero-sub">Protective styles crafted with precision and care — for women who wear their culture, their confidence, and their crown boldly.</p>
+    <a href="#services" class="btn-nude">Explore Services</a>
+  </div>
+  <div class="hero-collage">
+    <div class="collage-grid">
+      <div class="collage-img">
+        <picture>
+              <img src="images/images-raw/img1.jpeg" alt="Braiding portfolio" decoding="async" onerror="picFallback(this)">
+            </picture>
+        <div class="collage-overlay"></div>
+      </div>
+      <div class="collage-img">
+        <picture>
+              <img src="images/images-raw/img3.jpeg" alt="Braiding portfolio" decoding="async" onerror="picFallback(this)">
+            </picture>
+        <div class="collage-overlay"></div>
+      </div>
+      <div class="collage-img">
+        <picture>
+              <img src="images/images-raw/img5.jpeg" alt="Braiding portfolio" decoding="async" onerror="picFallback(this)">
+            </picture>
+        <div class="collage-overlay"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="svc-head">
+    <div class="section-tag">What I Offer</div>
+    <h2 class="section-h2">Services <em>& Pricing</em></h2>
+  </div>
+  <div class="svc-tabs">
+    <button class="svc-tab active" onclick="switchTab(this,'installs')">Box Braids</button>
+    <button class="svc-tab" onclick="switchTab(this,'protective')">Cornrows</button>
+    <button class="svc-tab" onclick="switchTab(this,'natural')">Specialty Styles</button>
+  </div>
+
+  <div class="svc-tab-panel active" id="tab-installs">
+    <div class="svc-card">
+      <div class="svc-name">Knotless Box Braids</div>
+      <div class="svc-desc">Feed-in knotless braids in any length or size. Lightweight, tension-free, and gentle on your edges.</div>
+      <div class="svc-price">Starting at $180</div>
+      <button class="svc-btn" onclick="openBooking()">Book This →</button>
+    </div>
+    <div class="svc-card">
+      <div class="svc-name">Bohemian Braids</div>
+      <div class="svc-desc">Knotless braids with gorgeous curly ends for a soft, effortless, boho-chic look.</div>
+      <div class="svc-price">Starting at $220</div>
+      <button class="svc-btn" onclick="openBooking()">Book This →</button>
+    </div>
+    <div class="svc-card">
+      <div class="svc-name">Jumbo Box Braids</div>
+      <div class="svc-desc">Bold, thick box braids that make a statement. Quick install, long-lasting, and always stunning.</div>
+      <div class="svc-price">Starting at $150</div>
+      <button class="svc-btn" onclick="openBooking()">Book This →</button>
+    </div>
+  </div>
+
+  <div class="svc-tab-panel" id="tab-protective">
+    <div class="svc-card">
+      <div class="svc-name">Stitch Braids</div>
+      <div class="svc-desc">Sleek, precise feed-in cornrows with clean parts and a sharp finish. Clean, athletic, and always fresh.</div>
+      <div class="svc-price">Starting at $120</div>
+      <button class="svc-btn" onclick="openBooking()">Book This →</button>
+    </div>
+    <div class="svc-card">
+      <div class="svc-name">Fulani Braids</div>
+      <div class="svc-desc">Traditional cornrow pattern with a center braid and beaded accessories. Cultural, elegant, and iconic.</div>
+      <div class="svc-price">Starting at $140</div>
+      <button class="svc-btn" onclick="openBooking()">Book This →</button>
+    </div>
+    <div class="svc-card">
+      <div class="svc-name">Goddess Braids</div>
+      <div class="svc-desc">Thick, bold cornrows styled close to the scalp. A timeless look that's protective and powerful.</div>
+      <div class="svc-price">Starting at $100</div>
+      <button class="svc-btn" onclick="openBooking()">Book This →</button>
+    </div>
+  </div>
+
+  <div class="svc-tab-panel" id="tab-natural">
+    <div class="svc-card">
+      <div class="svc-name">Butterfly Locs</div>
+      <div class="svc-desc">Distressed, textured faux locs with a soft, wispy finish. One of the most requested styles right now.</div>
+      <div class="svc-price">Starting at $200</div>
+      <button class="svc-btn" onclick="openBooking()">Book This →</button>
+    </div>
+    <div class="svc-card">
+      <div class="svc-name">Tribal Braids</div>
+      <div class="svc-desc">A stunning mix of cornrows and box braids styled with cuffs, beads, and accessories for a bold look.</div>
+      <div class="svc-price">Starting at $180</div>
+      <button class="svc-btn" onclick="openBooking()">Book This →</button>
+    </div>
+    <div class="svc-card">
+      <div class="svc-name">Two-Strand Twists</div>
+      <div class="svc-desc">A classic natural style that's versatile, low-manipulation, and perfect for any occasion.</div>
+      <div class="svc-price">Starting at $90</div>
+      <button class="svc-btn" onclick="openBooking()">Book This →</button>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gal-head">
+    <div class="section-tag">The Work</div>
+    <h2 class="section-h2">Photo <em>Gallery</em></h2>
+  </div>
+  <div class="gal-polaroid-grid">
+    <div class="polaroid" data-lb="" onclick="openLb(0)"><picture>
+              <img src="images/images-raw/img7.jpeg" alt="Knotless Braids" decoding="async" onerror="picFallback(this)">
+            </picture><div class="polaroid-caption">Knotless Braids</div></div>
+    <div class="polaroid" data-lb="" onclick="openLb(1)"><picture>
+              <img src="images/images-raw/img2.jpeg" alt="Bohemian Braids" decoding="async" loading="lazy" onerror="picFallback(this)">
+            </picture><div class="polaroid-caption">Bohemian Braids</div></div>
+    <div class="polaroid" data-lb="" onclick="openLb(2)"><picture>
+              <img src="images/images-raw/img3.jpeg" alt="Fulani Braids" decoding="async" onerror="picFallback(this)">
+            </picture><div class="polaroid-caption">Fulani Braids</div></div>
+    <div class="polaroid" data-lb="" onclick="openLb(3)"><picture>
+              <img src="images/images-raw/img4.jpeg" alt="Butterfly Locs" decoding="async" loading="lazy" onerror="picFallback(this)">
+            </picture><div class="polaroid-caption">Butterfly Locs</div></div>
+    <div class="polaroid" data-lb="" onclick="openLb(4)"><picture>
+              <img src="images/images-raw/img5.jpeg" alt="Stitch Braids" decoding="async" onerror="picFallback(this)">
+            </picture><div class="polaroid-caption">Stitch Braids</div></div>
+    <div class="polaroid" data-lb="" onclick="openLb(5)"><picture>
+              <img src="images/images-raw/img6.jpeg" alt="Tribal Braids" decoding="async" loading="lazy" onerror="picFallback(this)">
+            </picture><div class="polaroid-caption">Tribal Braids</div></div>
+  </div>
+</section>
+
+<!-- POLICIES -->
+<section class="policies" id="policies">
+  <div class="pol-head">
+    <div class="section-tag">Studio Rules</div>
+    <h2 class="section-h2">Have <em>Questions?</em></h2>
+  </div>
+  <div class="pol-faq">
+    <div class="pol-faq-item">
+      <button class="pol-faq-q" onclick="toggleFaq(this)">
+        <span class="pol-q-text">Is a deposit required to book?</span>
+        <span class="pol-q-icon">+</span>
+      </button>
+      <div class="pol-faq-a"><div class="pol-faq-a-inner">
+        <p class="pol-faq-a-text">Yes. A <strong>non-refundable deposit</strong> is required for all appointments. It goes toward your total balance on the day of service — never lost, just reserved for you.</p>
+      </div></div>
+    </div>
+    <div class="pol-faq-item">
+      <button class="pol-faq-q" onclick="toggleFaq(this)">
+        <span class="pol-q-text">What is the cancellation policy?</span>
+        <span class="pol-q-icon">+</span>
+      </button>
+      <div class="pol-faq-a"><div class="pol-faq-a-inner">
+        <p class="pol-faq-a-text">Please provide at least <strong>48 hours notice</strong> to cancel or reschedule. Late cancellations will forfeit the deposit. No-shows require a new deposit to rebook.</p>
+      </div></div>
+    </div>
+    <div class="pol-faq-item">
+      <button class="pol-faq-q" onclick="toggleFaq(this)">
+        <span class="pol-q-text">What happens if I arrive late?</span>
+        <span class="pol-q-icon">+</span>
+      </button>
+      <div class="pol-faq-a"><div class="pol-faq-a-inner">
+        <p class="pol-faq-a-text">A <strong>10-minute grace period</strong> is provided. Arrivals past 15 minutes may result in rescheduling and a new deposit will be required for the next appointment.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-info-h">Let's Create<br><em>Your Next Look.</em></div>
+      <p class="contact-info-sub">Ready to book or have questions about a style? Reach out and I'll get back to you within 24 hours.</p>
+      <div class="contact-location-card">
+        <div class="clc-title">Get In Touch</div>
+        <div class="clc-links">
+          <a href="tel:+10000000000" class="clc-link">
+            <div class="clc-icon">📞</div><span>(000) 000-0000 — Call</span>
+          </a>
+          <a href="sms:+10000000000" class="clc-link">
+            <div class="clc-icon">💬</div><span>Text to Book Fast</span>
+          </a>
+          <a href="/cdn-cgi/l/email-protection#7119141d1d1e3102050415181e1f101c145f121e1c" class="clc-link">
+            <div class="clc-icon">✉️</div><span><span class="__cf_email__" data-cfemail="335b565f5f5c73404746575a5c5d525e561d505c5e">[email&#160;protected]</span></span>
+          </a>
+          <div class="clc-link" style="cursor:default">
+            <div class="clc-icon">📍</div><span>By Appointment Only</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-title">Send a <em>Message</em></div>
+      <form class="form-fields" action="https://formspree.io/f/REPLACE_WITH_FORM_ID" method="POST">
+        <div class="field">
+          <label>Full Name</label>
+          <input type="text" name="name" placeholder="Your full name" required>
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="your@email.com" required>
+        </div>
+        <div class="field">
+          <label>Phone</label>
+          <input type="tel" name="phone" placeholder="(000) 000-0000">
+        </div>
+        <div class="field">
+          <label>Message</label>
+          <textarea name="message" placeholder="What service are you interested in?"></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-brand">Studio <em>Name</em></div>
+  <ul class="foot-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#policies">Policies</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="foot-copy">© 2025 Studio Name. All rights reserved.</div>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">Book Your Appointment</div>
+      <button class="modal-close" onclick="closeBooking()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="acuity-placeholder">
+        <div class="ph-icon">📅</div>
+        <div class="ph-title">Acuity Scheduling</div>
+        <div class="ph-sub">Your booking widget goes here. Replace this with your Acuity embed code.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+function toggleNav() { document.getElementById('navLinks').classList.toggle('open'); }
+
+function switchTab(btn, id) {
+  document.querySelectorAll('.svc-tab').forEach(function(t) { t.classList.remove('active'); });
+  document.querySelectorAll('.svc-tab-panel').forEach(function(p) { p.classList.remove('active'); });
+  btn.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+
+function toggleFaq(btn) {
+  btn.closest('.pol-faq-item').classList.toggle('open');
+}
+
+function openBooking() {
+  document.getElementById('bookingModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeBooking() {
+  document.getElementById('bookingModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('bookingModal').addEventListener('click', function(e) {
+  if (e.target === this) closeBooking();
+});
+
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeBooking(); });
+
+/* ── LIGHTBOX ── */
+var lbSrcs = [];
+var lbIdx  = 0;
+
+function initLbSrcs() {
+  lbSrcs = Array.from(document.querySelectorAll('[data-lb]')).map(function(el) {
+    var img = el.querySelector('img');
+    return img ? img.src : '';
+  }).filter(Boolean);
+}
+
+function openLb(idx) {
+  if (lbSrcs.length === 0) initLbSrcs();
+  lbIdx = ((idx % lbSrcs.length) + lbSrcs.length) % lbSrcs.length;
+  document.getElementById('lb-img').src = lbSrcs[lbIdx];
+  document.getElementById('lb-counter').textContent = (lbIdx + 1) + ' / ' + lbSrcs.length;
+  document.getElementById('lb').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLb() {
+  document.getElementById('lb').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function lbNav(dir) {
+  lbIdx = ((lbIdx + dir) % lbSrcs.length + lbSrcs.length) % lbSrcs.length;
+  document.getElementById('lb-img').src = lbSrcs[lbIdx];
+  document.getElementById('lb-counter').textContent = (lbIdx + 1) + ' / ' + lbSrcs.length;
+}
+
+var lbEl = document.getElementById('lb');
+if (lbEl) lbEl.addEventListener('click', function(e) {
+  if (e.target === this) closeLb();
+});
+
+document.addEventListener('keydown', function(e) {
+  if (!document.getElementById('lb').classList.contains('open')) return;
+  if (e.key === 'ArrowLeft')  lbNav(-1);
+  if (e.key === 'ArrowRight') lbNav(1);
+  if (e.key === 'Escape')     closeLb();
+});
+
+
+/* ── AUTOMATIC WebP FALLBACK ──
+   If a WebP source fails (file not yet in images-webp/), this clears
+   the <source> elements so the browser falls back to img.src (images-raw).
+   When WebP files are added to images-webp/, they load automatically.     */
+function picFallback(img) {
+  if (img.dataset.fbDone) return;
+  img.dataset.fbDone = '1';
+  var pic = img.closest ? img.closest('picture') : img.parentNode;
+  if (pic && pic.tagName === 'PICTURE') {
+    pic.querySelectorAll('source').forEach(function(s) { s.srcset = ''; });
+  }
+  var raw = img.src;
+  img.src = '';
+  img.src = raw;
+}
+
+</script>
+
+<!-- ═══ LIGHTBOX ═══ -->
+<div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button id="lb-close" onclick="closeLb()" aria-label="Close">&#215;</button>
+  <button id="lb-prev"  onclick="lbNav(-1)"  aria-label="Previous">&#8592;</button>
+  <button id="lb-next"  onclick="lbNav(1)"   aria-label="Next">&#8594;</button>
+  <img id="lb-img" src="" alt="Selected image">
+  <span id="lb-counter"></span>
+</div>
+</body>
+</html>
